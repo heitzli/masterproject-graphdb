@@ -1,0 +1,16 @@
+[package]
+name = "notagraphdb-graphdb-rust"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+pyo3 = { version = "0.28", features = ["extension-module"] }
+
+[lib]
+name = "notagraphdb_graphdb_rust"
+crate-type = ["cdylib"]
+
+[profile.dev]
+opt-level = 0       
+debug = true         
+split-debuginfo = 'unpacked'

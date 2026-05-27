@@ -1,0 +1,43 @@
+[project]
+name = "notagraphdb-graphdb"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "heitzli", email = "luc.heitz@unibas.ch" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "bidict>=0.23.1",
+    "docker>=7.1.0",
+    "neo4j>=6.1.0",
+    "networkx>=3.6.1",
+    "notagraphdb-graphdb-rust",
+    "psycopg[binary]>=3.3.3",
+    "pydantic>=2.12.5",
+    "pydot>=4.0.1",
+    "pymongo>=4.16.0",
+    "python-graphblas[default]>=2025.2.0",
+    "pyyaml>=6.0.3",
+]
+
+#[project.scripts]
+# notagraphdb-graphdb = "notagraphdb_graphdb:main"
+
+#[build-system]
+#requires = ["uv_build>=0.9.27,<0.10.0"]
+#build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "maturin>=1.11.5",
+    "py-spy>=0.4.1",
+]
+
+[tool.uv.workspace]
+members = [
+    "notagraphdb_graphdb_rust",
+]
+
+[tool.uv.sources]
+notagraphdb-graphdb-rust = { workspace = true, editable = true }
